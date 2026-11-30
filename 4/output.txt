@@ -1,0 +1,36 @@
+1. Float fields
+1              s=0 e=127 m=0x000000  normal, exponent=0
+-6.25          s=1 e=129 m=0x480000  normal, exponent=2
+0.100000001    s=0 e=123 m=0x4ccccd  normal, exponent=-4
+9.9999461e-41  s=0 e=  0 m=0x0116c2  subnormal, exponent=-126
+inf            s=0 e=255 m=0x000000  infinity
+-nan           s=1 e=255 m=0x400000  NaN
+2. Harmonic sum
+n=10000000, reference=16.6953113658598518154
+method    sum          relative_error
+forward   15.4036827   7.736475402e-02
+backward  16.6860313   5.558461357e-04
+pairwise  16.6953125   6.793165598e-08
+Kahan     16.6953106   4.631291191e-08
+3. Multiplication timings
+FTZ/DAZ off, MXCSR=0x1f80, iterations=1000000
+normal: 2.778 0.638 0.749 0.538 0.934 ms; median=0.749 ms; result=1.11920929
+subnormal: 1.240 0.893 3.709 3.630 2.016 ms; median=2.016 ms; result=1.14012978e-38
+FTZ/DAZ on, MXCSR=0x9fc0, iterations=1000000
+normal: 1.900 0.572 2.870 1.762 0.537 ms; median=1.762 ms; result=1.11920929
+subnormal: 0.543 0.823 0.755 0.562 1.329 ms; median=0.755 ms; result=0
+4. FMA: -O2
+a*b+c = 0 (0x0p+0)
+4. FMA: -O2 -mfma
+a*b+c = -1.4210854715202004e-14 (-0x1p-46)
+5. fp_examples
+f2c(32)  = 0
+f2c(212) = 100.000008
+f2c(-40) = -40
+sqrt_demo(100): dst = 10, idst = 10
+sqrt_demo(2): dst = 1.41421354, idst = 1
+sqrt_demo(-1): dst = -1, idst = -1
+e_const(1e-06) = 2.7182818011463845 (M_E = 2.7182818284590451)
+e_const(1e-12) = 2.7182818284589949 (M_E = 2.7182818284590451)
+e_const(1e-16) = 2.7182818284590455 (M_E = 2.7182818284590451)
+add_ld(1, 2) = 3
