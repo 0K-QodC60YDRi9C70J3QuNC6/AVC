@@ -1,0 +1,98 @@
+ Percent |	Source code & Disassembly of heat for cpu-clock:u (1911 samples, percent: local period)
+-------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3    Disassembly of section .text:
+         :
+         : 5    0000000000001920 <step>:
+    0.00 :   1920:   lea    -0x1(%rcx),%r10d
+    0.00 :   1924:   cmp    $0x1,%r10d
+    0.00 :   1928:   jle    1a7d <step+0x15d>
+    0.00 :   192e:   movslq %ecx,%r8
+    0.00 :   1931:   mov    %rdi,%rax
+    0.00 :   1934:   movss  0x6d0(%rip),%xmm4        # 200c <_IO_stdin_used+0xc>
+    0.00 :   193c:   push   %r13
+    0.00 :   193e:   lea    0x0(,%r8,4),%rdi
+    0.00 :   1946:   movss  0x6b6(%rip),%xmm3        # 2004 <_IO_stdin_used+0x4>
+    0.00 :   194e:   push   %r12
+    0.00 :   1950:   mov    %r10d,%r13d
+    0.00 :   1953:   mov    %rdi,%r9
+    0.00 :   1956:   push   %rbp
+    0.00 :   1957:   lea    0x4(%rdx,%rdi,1),%r12
+    0.00 :   195c:   lea    0x4(%rax,%rdi,1),%rbp
+    0.00 :   1961:   movss  0x69f(%rip),%xmm5        # 2008 <_IO_stdin_used+0x8>
+    0.00 :   1969:   push   %rbx
+    0.00 :   196a:   neg    %r9
+    0.00 :   196d:   lea    0x4(%rsi,%rdi,1),%rbx
+    0.00 :   1972:   mov    $0x1,%r11d
+    0.00 :   1978:   nopl   0x0(%rax,%rax,1)
+    0.00 :   1980:   mov    %rbx,%rsi
+    0.00 :   1983:   mov    %rbp,%rdx
+    0.00 :   1986:   mov    %r12,%rax
+    0.00 :   1989:   mov    $0x1,%ecx
+    0.00 :   198e:   xchg   %ax,%ax
+    0.00 :   1990:   movaps %xmm3,%xmm8
+    0.16 :   1994:   cmpl   $0x0,(%rax)
+    1.83 :   1997:   je     199d <step+0x7d>
+    0.00 :   1999:   movaps %xmm5,%xmm8
+    0.05 :   199d:   movaps %xmm3,%xmm9
+    0.10 :   19a1:   cmpl   $0x0,-0x4(%rax)
+    1.05 :   19a5:   je     19ab <step+0x8b>
+    0.00 :   19a7:   movaps %xmm5,%xmm9
+    2.09 :   19ab:   movaps %xmm3,%xmm7
+    1.83 :   19ae:   cmpl   $0x0,0x4(%rax)
+    2.35 :   19b2:   je     19b7 <step+0x97>
+    0.00 :   19b4:   movaps %xmm5,%xmm7
+    2.20 :   19b7:   movaps %xmm3,%xmm2
+    2.67 :   19ba:   cmpl   $0x0,(%rax,%r9,1)
+   12.19 :   19bf:   je     19c4 <step+0xa4>
+    0.00 :   19c1:   movaps %xmm5,%xmm2
+    0.63 :   19c4:   movaps %xmm3,%xmm1
+    0.89 :   19c7:   cmpl   $0x0,(%rax,%r8,4)
+   15.02 :   19cc:   je     19d1 <step+0xb1>
+    0.00 :   19ce:   movaps %xmm5,%xmm1
+    4.50 :   19d1:   addss  %xmm8,%xmm9
+    5.29 :   19d6:   addss  %xmm8,%xmm7
+    0.52 :   19db:   add    $0x1,%ecx
+    0.21 :   19de:   add    %rdi,%rax
+    0.00 :   19e1:   movss  (%rdx),%xmm6
+    8.58 :   19e5:   movss  -0x4(%rdx),%xmm0
+    1.10 :   19ea:   addss  %xmm8,%xmm2
+    0.47 :   19ef:   addss  %xmm8,%xmm1
+    0.37 :   19f4:   mulss  %xmm4,%xmm9
+    0.31 :   19f9:   subss  %xmm6,%xmm0
+    0.94 :   19fd:   mulss  %xmm4,%xmm7
+    0.37 :   1a01:   mulss  %xmm4,%xmm2
+    0.47 :   1a05:   mulss  %xmm4,%xmm1
+    0.21 :   1a09:   mulss  %xmm9,%xmm0
+    1.57 :   1a0e:   movss  0x4(%rdx),%xmm9
+    0.58 :   1a14:   subss  %xmm6,%xmm9
+    0.37 :   1a19:   mulss  %xmm9,%xmm7
+    1.05 :   1a1e:   addss  %xmm6,%xmm0
+    0.31 :   1a22:   addss  %xmm7,%xmm0
+    0.94 :   1a26:   movss  (%rdx,%r9,1),%xmm7
+    8.63 :   1a2c:   subss  %xmm6,%xmm7
+    1.10 :   1a30:   mulss  %xmm7,%xmm2
+    0.84 :   1a34:   addss  %xmm2,%xmm0
+    0.26 :   1a38:   movss  (%rdx,%r8,4),%xmm2
+   13.87 :   1a3e:   add    %rdi,%rdx
+    0.16 :   1a41:   subss  %xmm6,%xmm2
+    1.15 :   1a45:   mulss  %xmm2,%xmm1
+    1.99 :   1a49:   addss  %xmm1,%xmm0
+    0.73 :   1a4d:   movss  %xmm0,(%rsi)
+    0.05 :   1a51:   add    %rdi,%rsi
+    0.00 :   1a54:   cmp    %ecx,%r10d
+    0.00 :   1a57:   jne    1990 <step+0x70>
+    0.00 :   1a5d:   add    $0x1,%r11
+    0.00 :   1a61:   add    $0x4,%r12
+    0.00 :   1a65:   add    $0x4,%rbp
+    0.00 :   1a69:   add    $0x4,%rbx
+    0.00 :   1a6d:   cmp    %r11,%r13
+    0.00 :   1a70:   jne    1980 <step+0x60>
+    0.00 :   1a76:   pop    %rbx
+    0.00 :   1a77:   pop    %rbp
+    0.00 :   1a78:   pop    %r12
+    0.00 :   1a7a:   pop    %r13
+    0.00 :   1a7c:   ret
+    0.00 :   1a7d:   ret

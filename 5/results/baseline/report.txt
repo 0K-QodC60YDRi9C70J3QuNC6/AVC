@@ -1,0 +1,118 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 2K of event 'cpu-clock:u'
+# Event count (approx.): 10346732375
+#
+# Children      Self  Command  Shared Object  Symbol                           
+# ........  ........  .......  .............  .................................
+#
+   100.00%     0.00%  heat     heat           [.] _start
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               |          
+               |--92.81%--step
+               |          
+               |--2.57%--total_heat
+               |          
+               |--2.19%--max_temp
+               |          
+               |--1.36%--temperature_hist
+               |          
+                --1.02%--__memmove_avx_unaligned_erms
+
+   100.00%     0.00%  heat     libc.so.6      [.] __libc_start_main@@GLIBC_2.34
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               |          
+               |--92.81%--step
+               |          
+               |--2.57%--total_heat
+               |          
+               |--2.19%--max_temp
+               |          
+               |--1.36%--temperature_hist
+               |          
+                --1.02%--__memmove_avx_unaligned_erms
+
+   100.00%     0.00%  heat     libc.so.6      [.] __libc_start_call_main
+            |
+            ---__libc_start_call_main
+               main
+               |          
+               |--92.81%--step
+               |          
+               |--2.57%--total_heat
+               |          
+               |--2.19%--max_temp
+               |          
+               |--1.36%--temperature_hist
+               |          
+                --1.02%--__memmove_avx_unaligned_erms
+
+   100.00%     0.00%  heat     heat           [.] main
+            |
+            ---main
+               |          
+               |--92.81%--step
+               |          
+               |--2.57%--total_heat
+               |          
+               |--2.19%--max_temp
+               |          
+               |--1.36%--temperature_hist
+               |          
+                --1.02%--__memmove_avx_unaligned_erms
+
+    92.81%    92.81%  heat     heat           [.] step
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               step
+
+     2.57%     2.57%  heat     heat           [.] total_heat
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               total_heat
+
+     2.19%     2.19%  heat     heat           [.] max_temp
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               max_temp
+
+     1.36%     1.36%  heat     heat           [.] temperature_hist
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               temperature_hist
+
+     1.02%     1.02%  heat     libc.so.6      [.] __memmove_avx_unaligned_erms
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               __memmove_avx_unaligned_erms
+
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

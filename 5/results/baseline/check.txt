@@ -1,0 +1,4 @@
+gcc -O2 -g -std=c17 -Wall -Wextra -Wpedantic heat.c -o heat -lm
+mkdir -p build
+OK: build/512x100.txt совпадает с expected/512x100.txt
+OK: build/2048x200.txt совпадает с expected/2048x200.txt

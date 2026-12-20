@@ -1,0 +1,29 @@
+-O2
+alias.c:11:26: missed: couldn't vectorize loop
+alias.c:15:26: missed: couldn't vectorize loop
+
+-O2 -DRESTRICT
+alias.c:11:26: optimized: loop vectorized using 16 byte vectors
+alias.c:15:26: missed: couldn't vectorize loop
+
+-O2 -fno-strict-aliasing
+alias.c:11:26: missed: couldn't vectorize loop
+alias.c:15:26: missed: couldn't vectorize loop
+
+-O2 -fno-strict-aliasing -DRESTRICT
+alias.c:11:26: optimized: loop vectorized using 16 byte vectors
+alias.c:15:26: missed: couldn't vectorize loop
+
+-O3
+alias.c:11:26: optimized: loop vectorized using 16 byte vectors
+alias.c:11:26: optimized:  loop versioned for vectorization because of possible aliasing
+alias.c:11:26: optimized: loop vectorized using 8 byte vectors
+alias.c:15:26: optimized: loop vectorized using 16 byte vectors
+alias.c:15:26: optimized:  loop versioned for vectorization because of possible aliasing
+alias.c:15:26: optimized: loop vectorized using 8 byte vectors
+
+-O3 -DRESTRICT
+alias.c:11:26: optimized: loop vectorized using 16 byte vectors
+alias.c:11:26: optimized: loop vectorized using 8 byte vectors
+alias.c:15:26: optimized: loop vectorized using 16 byte vectors
+alias.c:15:26: optimized: loop vectorized using 8 byte vectors

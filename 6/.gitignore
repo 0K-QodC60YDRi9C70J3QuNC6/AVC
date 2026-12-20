@@ -1,0 +1,7 @@
+# Промежуточные файлы сборки и моделирования
+/build/
+/results/system.txt
+/results/ilp-*.s
+/results/check-znver5-*.txt
+/results/sum_k[124].s
+/results/sum_k[124]-mca.txt

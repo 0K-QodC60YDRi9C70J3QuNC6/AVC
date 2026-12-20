@@ -1,0 +1,91 @@
+dispatch:
+0x11a0 rare_error
+0x1220 main
+0x1840 op0
+0x1848 op1
+0x1880 by_pointer
+0x18d5 direct
+0x1af7 hot_path
+0x11ce hot_path.cold
+00000000000011a0 <rare_error>:
+    11a0:	f3 0f 1e fa          	endbr64
+    11a4:	50                   	push   %rax
+    11a5:	58                   	pop    %rax
+    11a6:	ba 12 00 00 00       	mov    $0x12,%edx
+    11ab:	be 01 00 00 00       	mov    $0x1,%esi
+    11b0:	48 8d 3d 5e 0e 00 00 	lea    0xe5e(%rip),%rdi        # 2015 <_IO_stdin_used+0x15>
+    11b7:	50                   	push   %rax
+    11b8:	48 8b 0d 61 2e 00 00 	mov    0x2e61(%rip),%rcx        # 4020 <stderr@GLIBC_2.2.5>
+    11bf:	e8 bc ff ff ff       	call   1180 <fwrite@plt>
+    11c4:	e8 37 ff ff ff       	call   1100 <abort@plt>
+0000000000001848 <op1>:
+    1848:	f3 0f 1e fa          	endbr64
+    184c:	8d 47 02             	lea    0x2(%rdi),%eax
+    184f:	c3                   	ret
+
+aligned:
+0x11c0 rare_error
+0x1240 main
+0x1880 op0
+0x18c0 op1
+0x1a80 by_pointer
+0x1b00 direct
+0x1e00 hot_path
+0x11ee hot_path.cold
+00000000000018c0 <op1>:
+    18c0:	f3 0f 1e fa          	endbr64
+    18c4:	8d 47 02             	lea    0x2(%rdi),%eax
+    18c7:	c3                   	ret
+    18c8:	90                   	nop
+    18c9:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    18d0:	00 00 00 00 
+    18d4:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    18db:	00 00 00 00 
+    18df:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    18e6:	00 00 00 00 
+    18ea:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    18f1:	00 00 00 00 
+    18f5:	66 66 2e 0f 1f 84 00 	data16 cs nopw 0x0(%rax,%rax,1)
+    18fc:	00 00 00 00
+
+lto:
+0x11a0 rare_error
+0x11e0 main
+0x1828 op0
+0x1830 op1
+0x1868 by_pointer
+0x18b5 direct
+0x1a57 hot_path
+0x11ca hot_path.cold
+0000000000001912 <by_virtual>:
+    1912:	f3 0f 1e fa          	endbr64
+    1916:	48 8d 8f 00 12 7a 00 	lea    0x7a1200(%rdi),%rcx
+    191d:	31 c0                	xor    %eax,%eax
+    191f:	90                   	nop
+    1920:	8b 17                	mov    (%rdi),%edx
+    1922:	48 83 c7 08          	add    $0x8,%rdi
+    1926:	83 c2 01             	add    $0x1,%edx
+    1929:	48 01 d0             	add    %rdx,%rax
+    192c:	48 39 f9             	cmp    %rdi,%rcx
+    192f:	75 ef                	jne    1920 <by_virtual+0xe>
+    1931:	c3                   	ret
+
+good:
+0x1538 rare_error
+0x1620 main
+0x1421 op0
+0x1a0e op1
+0x1429 by_pointer
+0x146d direct
+0x1990 hot_path
+0x141c hot_path.cold
+
+bad:
+0x1544 rare_error
+0x1630 main
+0x142d op0
+0x1a4d op1
+0x1435 by_pointer
+0x1479 direct
+0x19a0 hot_path
+0x1428 hot_path.cold

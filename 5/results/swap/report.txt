@@ -1,0 +1,102 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 197  of event 'cpu-clock:u'
+# Event count (approx.): 989949625
+#
+# Children      Self  Command  Shared Object  Symbol                           
+# ........  ........  .......  .............  .................................
+#
+   100.00%     0.00%  heat     heat           [.] _start
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               |          
+               |--84.26%--step
+               |          
+               |--9.64%--temperature_hist
+               |          
+               |--3.55%--max_temp
+               |          
+                --2.54%--total_heat
+
+   100.00%     0.00%  heat     libc.so.6      [.] __libc_start_main@@GLIBC_2.34
+            |
+            ---__libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               |          
+               |--84.26%--step
+               |          
+               |--9.64%--temperature_hist
+               |          
+               |--3.55%--max_temp
+               |          
+                --2.54%--total_heat
+
+   100.00%     0.00%  heat     libc.so.6      [.] __libc_start_call_main
+            |
+            ---__libc_start_call_main
+               main
+               |          
+               |--84.26%--step
+               |          
+               |--9.64%--temperature_hist
+               |          
+               |--3.55%--max_temp
+               |          
+                --2.54%--total_heat
+
+   100.00%     0.00%  heat     heat           [.] main
+            |
+            ---main
+               |          
+               |--84.26%--step
+               |          
+               |--9.64%--temperature_hist
+               |          
+               |--3.55%--max_temp
+               |          
+                --2.54%--total_heat
+
+    84.26%    84.26%  heat     heat           [.] step
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               step
+
+     9.64%     9.64%  heat     heat           [.] temperature_hist
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               temperature_hist
+
+     3.55%     3.55%  heat     heat           [.] max_temp
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               max_temp
+
+     2.54%     2.54%  heat     heat           [.] total_heat
+            |
+            ---_start
+               __libc_start_main@@GLIBC_2.34
+               __libc_start_call_main
+               main
+               total_heat
+
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

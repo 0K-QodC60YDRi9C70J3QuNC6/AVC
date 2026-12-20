@@ -1,0 +1,7 @@
+A,B,ratio_of_medians,median_of_pair_ratios,B_faster,pairs
+alpha,stats,1.453919,1.4288281,8,8
+baseline,rows,1.7205008,1.7233042,6,6
+baseline,swap,11.5668646,11.5168403,10,10
+original,baseline,1.0002697,0.9991168,5,10
+rows,alpha,3.9414456,3.9501645,6,6
+stats,swap,1.1461741,1.1472481,9,10

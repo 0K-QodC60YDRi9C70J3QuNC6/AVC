@@ -1,0 +1,10 @@
+N=1000000 reference_sum=499500.000016 sum_rtol=0.0001 poly_atol=1e-05
+sum_k1 sum=499499.9688 relative_error=6.2595425e-08
+sum_k2 sum=499500 relative_error=3.2861983e-11
+sum_k4 sum=499500 relative_error=3.2861983e-11
+sum_k8 sum=499500 relative_error=3.2861983e-11
+poly_horner checksum=1205891.25 max_abs_error=5.3148415e-07 maxdiff_horner=0
+poly_estrin checksum=1205891.25 max_abs_error=6.9293899e-07 maxdiff_horner=7.1525574e-07
+poly_horner4 checksum=1205891.25 max_abs_error=5.3148415e-07 maxdiff_horner=0
+sum_diff_k1_k8=0.03125 status=OK
+

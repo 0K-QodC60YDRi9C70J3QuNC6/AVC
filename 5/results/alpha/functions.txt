@@ -1,0 +1,22 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 286  of event 'cpu-clock:u'
+# Event count (approx.): 1437185750
+#
+# Overhead  Shared Object  Symbol                            IPC   [IPC Coverage]
+# ........  .............  ................................  ....................
+#
+    51.75%  heat           [.] step                          -      -            
+    17.48%  heat           [.] total_heat                    -      -            
+    16.43%  heat           [.] max_temp                      -      -            
+     9.44%  heat           [.] temperature_hist              -      -            
+     4.55%  libc.so.6      [.] __memmove_avx_unaligned_erms  -      -            
+     0.35%  heat           [.] main                          -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

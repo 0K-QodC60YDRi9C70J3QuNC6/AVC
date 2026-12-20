@@ -1,0 +1,18 @@
+# Локальные сборки и необработанные профили perf
+/versions/*/heat
+perf.data
+perf.data.*
+/results/system.txt
+
+# Дубли контрольных прогонов и служебные журналы
+/results/*/512x100.txt
+/results/*/2048x200.txt
+/results/*/record.txt
+/results/*/report.txt
+!/results/baseline/report.txt
+!/results/swap/report.txt
+/results/*/stat.txt
+!/results/baseline/stat.txt
+!/results/swap/stat.txt
+/results/stats/step.txt
+/results/swap/step.txt

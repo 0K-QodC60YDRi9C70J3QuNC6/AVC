@@ -1,0 +1,9 @@
+case,O0,O2,UBSan_O1,UBSan_O2
+overflow,1,1,no diagnostic; 1,no diagnostic; 1
+negative,-256,-256,ub/negative.c:4:14: runtime error: left shift of negative value -1,ub/negative.c:4:14: runtime error: left shift of negative value -1
+width,0,0,ub/width.c:5:14: runtime error: shift exponent 64 is too large for 64-bit type 'long unsigned int',ub/width.c:5:14: runtime error: shift exponent 64 is too large for 64-bit type 'long unsigned int'
+null,SIGSEGV,SIGSEGV,ub/null.c:4:9: runtime error: load of null pointer of type 'const int',ub/null.c:4:9: runtime error: load of null pointer of type 'const int'
+bounds,0,1,ub/bounds.c:7:21: runtime error: index 10 out of bounds for type 'int [10]',ub/bounds.c:7:21: runtime error: index 10 out of bounds for type 'int [10]'
+alias,10,5,no diagnostic; 10,no diagnostic; 5
+local,0,0,no diagnostic; 0,no diagnostic; 0
+negative C++20,,-256,,no diagnostic

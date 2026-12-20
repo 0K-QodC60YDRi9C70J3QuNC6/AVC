@@ -1,0 +1,2 @@
+tsc_GHz_1,tsc_GHz_2,tsc_GHz_3,tsc_GHz_4,tsc_GHz_5,median_tsc_GHz,delta_ns,cg_Bcm_50,ns_per_model_miss,tsc_ticks_per_model_miss
+4.29191569,4.29188039,4.29191468,4.29192304,4.29191383,4.29191468,2632098,499388,5.270647,22.621168

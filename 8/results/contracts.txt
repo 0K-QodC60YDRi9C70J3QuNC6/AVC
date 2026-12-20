@@ -1,0 +1,25 @@
+[plain only] exit=0
+plain=0
+
+[assume] exit=0
+plain=-1 half=-1
+
+[switch] exit=0
+checked=-1 unchecked=22
+
+[switch UBSan] exit=1
+contracts/switch.c:15:18: runtime error: execution reached an unreachable program point
+
+[gcc offset=1] exit=1
+contracts/aligned.c:4:15: runtime error: store to misaligned address <addr> for type 'int', which requires 4 byte alignment
+
+[gcc offset=4] exit=0
+no diagnostic
+
+[clang offset=1] exit=1
+contracts/aligned.c:8:40: runtime error: assumption of 32 byte alignment for pointer of type 'void *' failed
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior contracts/aligned.c:8:40
+
+[clang offset=4] exit=1
+contracts/aligned.c:8:40: runtime error: assumption of 32 byte alignment for pointer of type 'void *' failed
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior contracts/aligned.c:8:40

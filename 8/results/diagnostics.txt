@@ -1,0 +1,138 @@
+[ASan heap -O0] exit=1
+ERROR: AddressSanitizer: heap-buffer-overflow
+WRITE of size 1
+<addr> is located 8 bytes after 16-byte region [<addr>,<addr>)
+SUMMARY: AddressSanitizer: heap-buffer-overflow memory/heap.c:6 in main
+
+[ASan heap -O1] exit=0
+no diagnostic
+
+[ASan stack -O1] exit=0
+no diagnostic
+
+[ASan stack -O0] exit=1
+ERROR: AddressSanitizer: stack-buffer-overflow
+READ of size 4
+[48, 448) 'local' (line 2) <== Memory access at offset 452 overflows this variable
+SUMMARY: AddressSanitizer: stack-buffer-overflow memory/stack.c:3 in main
+
+[ASan global -O1] exit=1
+ERROR: AddressSanitizer: global-buffer-overflow
+READ of size 4
+<addr> is located 4 bytes after global variable 'a' defined in 'memory/global.c:1:5' (<addr>) of size 400
+SUMMARY: AddressSanitizer: global-buffer-overflow memory/global.c:4 in main
+
+[ASan uaf -O1] exit=1
+ERROR: AddressSanitizer: heap-use-after-free
+READ of size 4
+<addr> is located 0 bytes inside of 16-byte region [<addr>,<addr>)
+SUMMARY: AddressSanitizer: heap-use-after-free memory/uaf.c:8 in main
+
+[ASan leak -O1] exit=0
+no diagnostic
+
+[ASan leak -O0] exit=1
+ERROR: LeakSanitizer: detected memory leaks
+Direct leak of 10 byte(s) in 1 object(s) allocated from:
+SUMMARY: AddressSanitizer: 10 byte(s) leaked in 1 allocation(s).
+
+[ASan uninit -O0] exit=0
+no diagnostic
+
+[ASan uar] exit=1
+ERROR: AddressSanitizer: stack-use-after-return
+READ of size 4
+[32, 36) 'number' (line 2) <== Memory access at offset 32 is inside this variable
+SUMMARY: AddressSanitizer: stack-use-after-return memory/uar.c:8:12 in main
+
+[MSan uninit -O1] exit=0
+no diagnostic
+
+[MSan uninit -O0] exit=1
+WARNING: MemorySanitizer: use-of-uninitialized-value
+SUMMARY: MemorySanitizer: use-of-uninitialized-value memory/uninit.c:5:9 in main
+
+[TSan race] exit=66
+WARNING: ThreadSanitizer: data race
+Write of size 1
+Previous read of size 1
+Location is global 'ready' of size 1
+SUMMARY: ThreadSanitizer: data race memory/race.cpp:12:11 in main
+
+[Memcheck heap -O0] exit=97
+Invalid write of size 1
+at <addr>: main (heap.c:6)
+Address <addr> is 8 bytes after a block of size 16 alloc'd
+by <addr>: main (heap.c:4)
+ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+[Memcheck stack -O1] exit=0
+ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+[Memcheck stack -O0] exit=97
+Syscall param exit_group(status) contains uninitialised byte(s)
+by <addr>: __run_exit_handlers (exit.c:141)
+by <addr>: exit (exit.c:148)
+ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+[Memcheck global -O1] exit=0
+ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+[Memcheck uaf -O1] exit=97
+Invalid read of size 4
+at <addr>: main (uaf.c:8)
+Address <addr> is 0 bytes inside a block of size 16 free'd
+by <addr>: main (uaf.c:7)
+by <addr>: main (uaf.c:4)
+ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+[Memcheck uar -O0] exit=97
+Syscall param exit_group(status) contains uninitialised byte(s)
+by <addr>: __run_exit_handlers (exit.c:141)
+by <addr>: exit (exit.c:148)
+ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+[Memcheck leak -O0] exit=97
+by <addr>: main (leak.c:4)
+definitely lost: 10 bytes in 1 blocks
+ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+[Memcheck uninit -O0] exit=97
+Conditional jump or move depends on uninitialised value(s)
+at <addr>: main (uninit.c:5)
+ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+[Helgrind race] exit=97
+by <addr>: main (race.cpp:11)
+Possible data race during write of size 1
+at <addr>: main (race.cpp:12)
+This conflicts with a previous read of size 1 by thread #2
+at <addr>: worker() (race.cpp:6)
+Possible data race during read of size 1
+This conflicts with a previous write of size 1 by thread #1
+at <addr>: worker() (race.cpp:7)
+This conflicts with a previous read of size 1 by thread #1
+at <addr>: main (race.cpp:13)
+This conflicts with a previous write of size 1 by thread #2
+ERROR SUMMARY: 4 errors from 4 contexts (suppressed: 1 from 1)
+
+[Memcheck + ASan] exit=1
+ASan runtime does not come first in initial library list; you should either link runtime to your application or manually preload it with LD_PRELOAD.
+ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+
+[Memcheck library] exit=97
+Invalid write of size 1
+at <addr>: set_byte (lib.c:4)
+by <addr>: main (main.c:8)
+Address <addr> is 0 bytes after a block of size 16 alloc'd
+by <addr>: main (main.c:6)
+ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+
+[ASan library mixed] exit=0
+no diagnostic
+
+[ASan library both] exit=1
+ERROR: AddressSanitizer: heap-buffer-overflow
+WRITE of size 1
+<addr> is located 0 bytes after 16-byte region [<addr>,<addr>)
+SUMMARY: AddressSanitizer: heap-buffer-overflow memory/lib.c:4 in set_byte

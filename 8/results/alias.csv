@@ -1,0 +1,7 @@
+flags,restrict,packed_add,overlap
+-O2,False,False,1 2 4 8 16 32 64 128 256
+-O2,True,True,1 2 4 6 8 10 12 14 16
+-O2 -fno-strict-aliasing,False,False,1 2 4 8 16 32 64 128 256
+-O2 -fno-strict-aliasing,True,True,1 2 4 6 8 10 12 14 16
+-O3,False,True,1 2 4 8 16 32 64 128 256
+-O3,True,True,1 2 4 6 8 10 12 14 16

@@ -1,0 +1,5 @@
+/build/
+*.gcda
+*.gcno
+cachegrind.out.*
+perf.data*

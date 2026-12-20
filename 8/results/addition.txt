@@ -1,0 +1,5 @@
+17 25: C=42 asm=42 intrinsic=42
+-12 7: C=-5 asm=-5 intrinsic=-5
+8 -3: C=5 asm=5 intrinsic=5
+-12 -5: C=-17 asm=-17 intrinsic=-17
+0 0: C=0 asm=0 intrinsic=0

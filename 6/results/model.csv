@@ -1,0 +1,5 @@
+function,elements_per_loop,cycles_100_loops,cycles_per_el,model_speedup,measured_speedup_8192,measured_speedup_1000000
+sum_k1,2,610,3.05,1.0,1.0,1.0
+sum_k2,2,310,1.55,1.9677,1.987,1.9994
+sum_k4,4,311,0.7775,3.9228,3.9207,3.6819
+sum_k8,8,412,0.515,5.9223,3.9257,3.9962
